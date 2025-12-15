@@ -1,6 +1,7 @@
 import java.sql.SQLOutput;
 import java.util.Scanner;
 import java.util.ArrayList;
+
 public class Driver
 {
     MusicShop musicShop;
@@ -17,7 +18,7 @@ public class Driver
     } //end of main
     public Driver()
     {
-        musicShop =new MusicShop;
+        musicShop = new MusicShop();
     }
     public void addArtist()
     {
@@ -50,6 +51,7 @@ public class Driver
                 0) Exit
                 ===>>""");
         int option = input.nextInt();
+        input.nextLine();
         return option;
     }
 
@@ -68,6 +70,7 @@ public class Driver
                 7) Back to Main Menu
                 ==>>""");
         int option = input.nextInt();
+        input.nextLine();
         return option;
     }
 
@@ -84,6 +87,7 @@ public class Driver
                 5) Back to Main Menu
                 ==>>""");
         int option = input.nextInt();
+        input.nextLine();
         return option;
     }
 
@@ -100,6 +104,7 @@ public class Driver
                 5) Back to Main Menu
                 ==>>""");
         int option =  input.nextInt();
+        input.nextLine();
         return option;
     }
 
@@ -114,6 +119,7 @@ public class Driver
                 3) Back to Main Menu
                 ==>>""");
         int option = input.nextInt();
+        input.nextLine();
         return option;
     }
 
@@ -125,7 +131,7 @@ public class Driver
             switch(option)
             {
                 case 1-> artistManagementMenu();
-                case 2-> albummanegementMenu();
+                case 2-> albumManagementMenu();
                 case 3-> searchMenu();
                 case 4-> salesMenu();
                 case 5-> reportsMenu();
@@ -136,9 +142,15 @@ public class Driver
             input.nextLine();
             input.nextLine();
 
-            option = getArtistMenuOption();
+            option = getMenuOption();
         } //end of while
     } //end of renMenu
+
+    private void salesMenu() {
+    }
+
+    private void artistManagementMenu() {
+    }
 
     private void albumManagementMenu()
     {
@@ -181,13 +193,13 @@ public class Driver
             input.nextLine();
             input.nextLine();
 
-            option = getSearchMenuOption()
+            option = getSearchMenuOption();
         } //end of while
     }
 
     private void reportsMenu()
     {
-        int option = getReportsMenuOption():
+        int option = getReportsMenuOption();
         while(option != 5)
         {
             switch(option)
@@ -195,7 +207,7 @@ public class Driver
                 case 1-> musicShop.showInventorySummary();
                 case 2-> musicShop.exportToCSV();
                 case 3-> musicShop.showTotalValue();
-                case 4-> musicShop.shoeArtistStatistics();
+                case 4-> musicShop.showArtistStatistics();
                 default -> System.out.println("Invalid option entered: " + option);
             } //end of switch
 

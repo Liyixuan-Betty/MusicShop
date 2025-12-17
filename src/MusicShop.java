@@ -165,7 +165,6 @@ public class MusicShop {
             System.out.print("Album Title: ");
             String title = input.nextLine();
 
-            // 选择艺术家
             System.out.println("\nSelect Artist:");
             for (int i = 0; i < artists.size(); i++) {
                 System.out.println((i + 1) + ". " + artists.get(i).getName());
@@ -185,12 +184,12 @@ public class MusicShop {
             System.out.print("Release Year: ");
             int year = input.nextInt();
 
-            System.out.print("Price: ");
+            System.out.print("Price($): ");
             double price = input.nextDouble();
 
             System.out.print("Stock Quantity: ");
             int stock = input.nextInt();
-            input.nextLine(); // 清除缓冲区
+            input.nextLine();
 
             System.out.print("Format (CD/Vinyl/Digital/Cassette): ");
             String format = input.nextLine();

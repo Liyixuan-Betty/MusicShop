@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 public class Driver
 {
+    // By Li Yixuan
     MusicShop musicShop;
     Scanner input =new Scanner(System.in);
     public static void main(String[] args)
@@ -16,6 +17,7 @@ public class Driver
         Driver driver =new Driver();
         driver.runMenu();
     } //end of main
+
     public Driver()
     {
         musicShop = new MusicShop();
@@ -37,6 +39,7 @@ public class Driver
         musicShop.listAlbum();
     }
 
+    // By Li Yixuan
     private int getMenuOption()
     {
         System.out.println("""
@@ -54,6 +57,8 @@ public class Driver
         input.nextLine();
         return option;
     }
+
+    // By Deng Yihan
     private int getArtistsMenyOption()
     {
         System.out.println("""
@@ -73,6 +78,7 @@ public class Driver
         return option;
     }
 
+    // By Zhou Zihan
     private int getAlbumMenuOption()
     {
         System.out.println("""
@@ -92,6 +98,8 @@ public class Driver
         return option;
     }
 
+    // By Li Yixuan,
+    // but finished them after search and report functions in MusicShop has been done by AI
     private int getSearchMenuOption()
     {
         System.out.println("""
@@ -126,6 +134,7 @@ public class Driver
         return option;
     }
 
+    // By Zhou Zihan
     private int getSalesMenuOption()
     {
         System.out.println("""
@@ -141,6 +150,7 @@ public class Driver
         return option;
     }
 
+    // By Li Yixuan
     private void runMenu()
     {
         int option = getMenuOption();
@@ -164,7 +174,7 @@ public class Driver
         } //end of while
     } //end of renMenu
 
-
+    // By Deng Yihan
     private void artistManagementMenu() {
         int option = getArtistsMenyOption();
         while (option != 7)
@@ -187,13 +197,11 @@ public class Driver
         }
     }
 
-    private void albumManagementMenu()
-    {
+    // By Zhou Zihan
+    private void albumManagementMenu() {
         int option = getAlbumMenuOption();
-        while(option != 7)
-        {
-            switch (option)
-            {
+        while(option != 7) {
+            switch (option) {
                 case 1-> addAlbum();
                 case 2-> listAlbum();
                 case 3-> musicShop.searchAlbumById();
@@ -210,13 +218,13 @@ public class Driver
             option = getAlbumMenuOption();
         } //end of while
     }
-    private void searchMenu()
-    {
+
+    // By Li Yixuan,
+    // but finished them after search and report functions in MusicShop has been done by AI
+    private void searchMenu() {
         int option = getSearchMenuOption();
-        while(option != 5)
-        {
-            switch(option)
-            {
+        while(option != 5) {
+            switch(option) {
                 case 1-> musicShop.searchByPriceRange();
                 case 2-> musicShop.searchLowStock();
                 case 3-> musicShop.searchByFormat();
@@ -232,6 +240,7 @@ public class Driver
         } //end of while
     }
 
+    // By Zhou Zihan
     private void salesMenu() {
         int option = getSalesMenuOption();
         while (option != 3)
@@ -250,6 +259,8 @@ public class Driver
         }
     }
 
+    // By Li Yixuan,
+    // but finished them after search and report functions in MusicShop has been done by AI
     private void reportsMenu()
     {
         int option = getReportsMenuOption();

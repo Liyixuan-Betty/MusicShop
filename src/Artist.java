@@ -1,4 +1,4 @@
-public class Artist  //By Deng Yihan
+public class Artist  //By Deng Yihan and Li Yixuan
 {
     private String id;
     private String name;

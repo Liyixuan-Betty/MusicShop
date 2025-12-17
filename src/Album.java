@@ -1,4 +1,4 @@
-// By Deng Yihan
+// By Deng Yihan and Li Yixuan
 public class Album {
     private String id;
     private String title;

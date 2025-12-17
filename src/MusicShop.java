@@ -13,7 +13,7 @@ public class MusicShop {
         input = new Scanner(System.in);
     }
 
-    // ==================== 艺术家管理方法 By Deng Yihan====================
+    // ==================== Artists (By Deng Yihan)====================
     public void addArtist() {
         System.out.println("\n--- Add New Artist ---");
 
@@ -132,7 +132,7 @@ public class MusicShop {
             return;
         }
 
-        // 检查是否有相关专辑
+        // check albums
         for (Album album : albums) {
             if (album.getArtist().getId().equals(id)) {
                 System.out.println("Cannot delete! This artist has albums.");
@@ -144,7 +144,7 @@ public class MusicShop {
         System.out.println("Artist deleted successfully!");
     }
 
-    // ==================== 专辑管理方法 ====================
+    // ==================== Album  (By Zhou Zihan)====================
     public void addAlbum() {
         System.out.println("\n--- Add New Album ---");
 
@@ -311,7 +311,7 @@ public class MusicShop {
         System.out.println("Album deleted successfully!");
     }
 
-    // ==================== 搜索功能Most asked for AI====================
+    // ==================== 搜索功能 Most asked for AI====================
     public void searchByPriceRange() {
         System.out.println("\n--- Search by Price Range ---");
 
@@ -321,7 +321,7 @@ public class MusicShop {
 
             System.out.print("Maximum price: ");
             double max = input.nextDouble();
-            input.nextLine(); // 清除缓冲区
+            input.nextLine();
 
             System.out.println("\nAlbums in price range $" + min + " - $" + max + ":");
             boolean found = false;
@@ -400,7 +400,7 @@ public class MusicShop {
         }
     }
 
-    // ==================== 销售功能 By Zhou zihan====================
+    // ==================== Sell  (By Zhou zihan)====================
     public void sellAlbum() {
         System.out.println("\n--- Sell Album ---");
         System.out.print("Enter Album ID: ");
@@ -466,7 +466,7 @@ public class MusicShop {
         System.out.println("New stock: " + album.getStockQuantity());
     }
 
-    // ==================== 报告功能 Asked for AI====================
+    // ==================== Report (Asked for AI)====================
     public void showInventorySummary() {
         System.out.println("\n--- Inventory Summary ---");
         System.out.println("Total Artists: " + artists.size());
@@ -479,7 +479,6 @@ public class MusicShop {
             }
             System.out.printf("Total Inventory Value: $%.2f%n", totalValue);
 
-            // 按格式统计
             int cd = 0, vinyl = 0, digital = 0, cassette = 0;
             for (Album album : albums) {
                 switch (album.getFormat().toLowerCase()) {
@@ -516,10 +515,8 @@ public class MusicShop {
 
             PrintWriter writer = new PrintWriter(new FileWriter(filename + ".csv"));
 
-            // 写入标题行
             writer.println("AlbumID,Title,Artist,Genre,ReleaseYear,Price,Stock,Format,TotalValue");
 
-            // 写入数据行
             for (Album album : albums) {
                 writer.printf("%s,\"%s\",\"%s\",\"%s\",%d,%.2f,%d,%s,%.2f%n",
                         album.getId(),
@@ -552,7 +549,6 @@ public class MusicShop {
 
         System.out.printf("Total Value: $%.2f%n", totalValue);
 
-        // 按格式显示价值
         if (!albums.isEmpty()) {
             double cdValue = 0, vinylValue = 0, digitalValue = 0, cassetteValue = 0;
 
@@ -607,7 +603,6 @@ public class MusicShop {
             }
         }
 
-        // 流派统计
         java.util.HashMap<String, Integer> genreStats = new java.util.HashMap<>();
         for (Artist artist : artists) {
             String genre = artist.getGenre();

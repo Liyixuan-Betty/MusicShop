@@ -54,6 +54,24 @@ public class Driver
         input.nextLine();
         return option;
     }
+    private int getArtistsMenyOption()
+    {
+        System.out.println("""
+                ---------------------------------
+                      Artists Management
+                ---------------------------------
+                1) Add New Artists
+                2) List All Artists
+                3) Search Artists by ID
+                4) Search Artists by Name
+                5) Update Artists
+                6) Delete Artists
+                7) Back to Main Menu
+                ===>>""");
+        int option = input.nextInt();
+        input.nextLine();
+        return option;
+    }
 
     private int getAlbumMenuOption()
     {
@@ -146,10 +164,27 @@ public class Driver
         } //end of while
     } //end of renMenu
 
-    private void salesMenu() {
-    }
 
     private void artistManagementMenu() {
+        int option = getArtistsMenyOption();
+        while (option != 7)
+        {
+            switch (option)
+            {
+                case 1 -> addArtist();
+                case 2 -> listArtist();
+                case 3 -> musicShop.searchArtistById();
+                case 4 -> musicShop.searchArtistsByName();
+                case 5 -> musicShop.updateArtist();
+                case 6 -> musicShop.deleteArtist();
+                default -> System.out.println("Invalid option entered: "+ option);
+            } // end of switch
+            System.out.println("\nPress enter key to continue...");
+            input.nextLine();
+            input.nextLine();
+
+            option = getArtistsMenyOption();
+        }
     }
 
     private void albumManagementMenu()
@@ -195,6 +230,24 @@ public class Driver
 
             option = getSearchMenuOption();
         } //end of while
+    }
+
+    private void salesMenu() {
+        int option = getSalesMenuOption();
+        while (option != 3)
+        {
+            switch (option)
+            {
+                case 1 -> musicShop.sellAlbum();
+                case 2 -> musicShop.restockAlbum();
+                default -> System.out.println("Invalid option entered: "+ option);
+            }
+            System.out.println("\nPress enter key to continue...");
+            input.nextLine();
+            input.nextLine();
+
+            option = getSalesMenuOption();
+        }
     }
 
     private void reportsMenu()

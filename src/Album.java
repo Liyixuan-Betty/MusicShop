@@ -1,3 +1,4 @@
+// By Deng Yihan
 public class Album {
     private String id;
     private String title;

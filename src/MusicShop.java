@@ -13,7 +13,7 @@ public class MusicShop {
         input = new Scanner(System.in);
     }
 
-    // ==================== 艺术家管理方法 ====================
+    // ==================== 艺术家管理方法 By Deng Yihan====================
     public void addArtist() {
         System.out.println("\n--- Add New Artist ---");
 
@@ -46,7 +46,7 @@ public class MusicShop {
         }
     }
 
-    public void listArtists() {
+    public void listArtist() {
         System.out.println("\n--- All Artists ---");
 
         if (artists.isEmpty()) {
@@ -60,9 +60,6 @@ public class MusicShop {
         System.out.println("Total: " + artists.size() + " artists");
     }
 
-    public void listArtist(){
-        listArtist();
-    }
 
     public void searchArtistById() {
         System.out.println("\n--- Search Artist by ID ---");
@@ -314,7 +311,7 @@ public class MusicShop {
         System.out.println("Album deleted successfully!");
     }
 
-    // ==================== 搜索功能（Driver类需要的）====================
+    // ==================== 搜索功能Most asked for AI====================
     public void searchByPriceRange() {
         System.out.println("\n--- Search by Price Range ---");
 
@@ -403,7 +400,7 @@ public class MusicShop {
         }
     }
 
-    // ==================== 销售功能 ====================
+    // ==================== 销售功能 By Zhou zihan====================
     public void sellAlbum() {
         System.out.println("\n--- Sell Album ---");
         System.out.print("Enter Album ID: ");
@@ -469,7 +466,7 @@ public class MusicShop {
         System.out.println("New stock: " + album.getStockQuantity());
     }
 
-    // ==================== 报告功能（Driver类需要的）====================
+    // ==================== 报告功能 Asked for AI====================
     public void showInventorySummary() {
         System.out.println("\n--- Inventory Summary ---");
         System.out.println("Total Artists: " + artists.size());
